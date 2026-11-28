@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureGold Oils | Premium Edible Oils Storefront & Seller Central</title>
+  <style>
+    :root {
+      --navy: #131921;
+      --navy-light: #232f3e;
+      --gold: #febd69;
+      --gold-hover: #f3a847;
+      --flipkart-blue: #2874f0;
+      --green: #067d62;
+      --red: #cc0c39;
+      --bg: #f1f3f6;
+      --card: #ffffff;
+      --text: #0f1111;
+      --muted: #565959;
+      --border: #d5d9d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Top Amazon/Flipkart Style Navigation */
+    header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .nav-main { max-width: 1380px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; cursor: pointer; }
+    .brand-badge { background: var(--gold); color: var(--navy); font-weight: 900; padding: 5px 9px; border-radius: 6px; font-size: 16px; letter-spacing: -0.5px; }
+    .brand-text { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-text small { display: block; font-size: 10px; font-weight: 500; color: #cbd5e1; margin-top: -2px; }
+
+    .search-bar { flex: 1; min-width: 240px; display: flex; border-radius: 6px; overflow: hidden; background: #fff; border: 2px solid transparent; }
+    .search-bar:focus-within { border-color: var(--gold); }
+    .search-bar select { border: none; background: #f3f3f3; padding: 0 10px; font-size: 12px; color: #333; border-right: 1px solid #ddd; outline: none; max-width: 150px; }
+    .search-bar input { flex: 1; border: none; padding: 10px 12px; font-size: 14px; outline: none; }
+    .search-bar button { background: var(--gold); border: none; padding: 0 16px; cursor: pointer; font-weight: 700; color: var(--navy); }
+    .search-bar button:hover { background: var(--gold-hover); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-btn { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: 0.15s; }
+    .nav-btn:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-btn.primary { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 700; }
+    .nav-btn.primary:hover { background: var(--gold-hover); }
+    .cart-pill { background: var(--navy); color: var(--gold); padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
+    /* Sub-header Offer Banner & Category Strip */
+    .offer-strip { background: var(--navy-light); color: #fff; padding: 8px 20px; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .offer-inner { max-width: 1380px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cat-strip { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 8px 20px; overflow-x: auto; }
+    .cat-inner { max-width: 1380px; margin: 0 auto; display: flex; gap: 8px; align-items: center; }
+    .cat-chip { padding: 6px 14px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; font-weight: 600; color: #374151; cursor: pointer; white-space: nowrap; transition: 0.15s; }
+    .cat-chip:hover { border-color: var(--navy); }
+    .cat-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Storefront Product Grid */
+    .container { max-width: 1380px; margin: 20px auto; padding: 0 20px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border-radius: 8px; border: 1px solid #e5e7eb; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s, box-shadow 0.15s; position: relative; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+
+    .packshot-stage { height: 175px; background: #ffffff; border: 1px solid #f1f5f9; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; padding: 8px; position: relative; overflow: hidden; }
+    .packshot-stage img { max-height: 158px; max-width: 100%; object-fit: contain; }
+    .packshot-stage svg { height: 155px; width: auto; }
+
+    .top-badge { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 800; z-index: 2; }
+    .badge-discount { background: var(--red); color: #fff; }
+    .badge-oos { background: #1f2937; color: #fff; }
+    .badge-guest { background: #eef4ff; color: var(--flipkart-blue); border: 1px solid #bfdbfe; }
+
+    .prod-cat { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .prod-title { font-size: 15px; font-weight: 700; color: var(--text); margin: 4px 0 6px; line-height: 1.3; }
+    .rating-row { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 8px; }
+    .rating-pill { background: var(--green); color: #fff; padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+
+    .price-block { margin: 8px 0; }
+    .price-main { font-size: 21px; font-weight: 800; color: var(--text); }
+    .price-mrp { font-size: 13px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+    .price-save { font-size: 12px; color: var(--green); font-weight: 700; display: block; margin-top: 2px; }
+    .guest-lock-note { font-size: 11px; color: var(--flipkart-blue); background: #f0f7ff; padding: 5px 8px; border-radius: 4px; margin-top: 6px; cursor: pointer; font-weight: 600; }
+
+    .stock-line { font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .in-stock { color: var(--green); }
+    .out-stock { color: var(--red); }
+
+    .btn-cart { width: 100%; padding: 9px; border: none; border-radius: 20px; background: #ffd814; color: #0f1111; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.15s; }
+    .btn-cart:hover:not(:disabled) { background: #f7ca00; }
+    .btn-cart:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+
+    /* Owner Seller Central Dashboard */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; border-radius: 8px; padding: 16px; border: 1px solid #e5e7eb; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--navy); }
+    .panel { background: #fff; border-radius: 8px; padding: 18px; border: 1px solid #e5e7eb; margin-bottom: 20px; }
+    .panel h3 { font-size: 16px; margin-bottom: 14px; color: var(--navy); display: flex; align-items: center; justify-content: space-between; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+    label { display: block; font-size: 11px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+    .btn { padding: 8px 14px; border-radius: 6px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-blue { background: var(--flipkart-blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: var(--navy); color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: #f8fafc; color: #475569; font-weight: 700; text-align: left; padding: 10px; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+
+    /* Modals & Slide-over Cart Drawer */
+    .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
+    .backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; width: 100%; max-width: 430px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .seg-tabs { display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; margin-bottom: 16px; }
+    .seg-tabs button { flex: 1; padding: 8px; border: none; background: transparent; border-radius: 6px; font-weight: 700; font-size: 13px; color: #475569; cursor: pointer; }
+    .seg-tabs button.active { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
+    .sub-tabs { display: flex; border-bottom: 1px solid #e2e8f0; margin-bottom: 14px; gap: 16px; }
+    .sub-tabs button { background: none; border: none; padding: 6px 2px; font-weight: 700; font-size: 13px; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; }
+    .sub-tabs button.active { color: var(--flipkart-blue); border-bottom-color: var(--flipkart-blue); }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; justify-content: flex-end; z-index: 70; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { background: #fff; width: 100%; max-width: 440px; height: 100%; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,0.2); }
+    .drawer-head { padding: 16px 20px; background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .drawer-foot { padding: 16px 20px; border-top: 1px solid #e5e7eb; background: #f8fafc; }
+
+    .toast { position: fixed; bottom: 22px; right: 22px; background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,0.25); display: none; z-index: 90; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="nav-main">
+      <div class="brand" onclick="switchView('store')">
+        <span class="brand-badge">PG</span>
+        <div class="brand-text">PureGold Oils <small>PostgreSQL Edition</small></div>
+      </div>
+
+      <div class="search-bar" id="search-container">
+        <select id="search-cat-select" onchange="selectCategory(this.value)">
+          <option value="All">All Oils</option>
+        </select>
+        <input type="text" id="search-input" placeholder="Search Fortune, Saffola, Olive, Mustard, Sesame oil..." oninput="renderStorefront()" />
+        <button onclick="renderStorefront()">Search</button>
+      </div>
+
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+
+    <div class="offer-strip">
+      <div class="offer-inner" id="offer-banner"></div>
+    </div>
+  </header>
+
+  <!-- CATEGORY FILTER BAR -->
+  <div class="cat-strip" id="cat-strip">
+    <div class="cat-inner" id="cat-chips"></div>
+  </div>
+
+  <!-- STOREFRONT VIEW (GUEST & CUSTOMER) -->
+  <main class="container" id="store-view">
+    <div class="section-head">
+      <div>
+        <h2 style="font-size:20px; color:var(--navy);" id="catalog-heading">All Edible Oils</h2>
+        <p style="font-size:12px; color:var(--muted);" id="catalog-sub">Fresh stock direct from certified mills</p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="sort-select" onchange="renderStorefront()" style="width:auto; margin:0;">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </main>
+
+  <!-- CUSTOMER ORDER HISTORY VIEW -->
+  <section class="container" id="orders-view" style="display:none;">
+    <div class="section-head">
+      <h2 style="font-size:20px; color:var(--navy);">My Order Receipts</h2>
+      <button class="btn btn-dark" onclick="switchView('store')">← Back to Storefront</button>
+    </div>
+    <div id="my-orders-list"></div>
+  </section>
+
+  <!-- OWNER SELLER CENTRAL VIEW -->
+  <section class="container" id="owner-view" style="display:none;">
+    <div class="kpi-grid" id="owner-kpis"></div>
+
+    <div class="panel">
+      <h3>Store-Wide Threshold Offer Configuration</h3>
+      <div class="form-grid">
+        <div>
+          <label>Minimum Order Subtotal (₹)</label>
+          <input type="number" id="offer-min" step="1" />
+        </div>
+        <div>
+          <label>Flat Member Discount (₹)</label>
+          <input type="number" id="offer-flat" step="1" />
+        </div>
+        <div>
+          <label>Offer Status</label>
+          <select id="offer-active">
+            <option value="true">Active for Logged-In Customers</option>
+            <option value="false">Paused</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-blue" style="width:100%;" onclick="saveStoreOffer()">Save Threshold Rule</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Add New Edible Oil Product (with Studio Image Upload)</h3>
+      <form id="add-product-form" onsubmit="createProduct(event)" class="form-grid">
+        <div>
+          <label>Product Title</label>
+          <input type="text" name="name" placeholder="e.g. Fortune Sunlite Oil" required />
+        </div>
+        <div>
+          <label>Oil Category</label>
+          <input type="text" name="category" placeholder="e.g. Refined Sunflower Oil" required />
+        </div>
+        <div>
+          <label>Pack Volume</label>
+          <input type="text" name="volume" value="1 L" required />
+        </div>
+        <div>
+          <label>Base MRP (₹)</label>
+          <input type="number" name="mrp" step="0.01" placeholder="150" required />
+        </div>
+        <div>
+          <label>Member Discount (%)</label>
+          <input type="number" name="discount_pct" value="10" min="0" max="90" />
+        </div>
+        <div>
+          <label>Initial Stock Qty</label>
+          <input type="number" name="stock" value="20" min="0" required />
+        </div>
+        <div>
+          <label>Product Packshot Image</label>
+          <input type="file" name="image" accept="image/*" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-green" style="width:100%;">+ Add to Catalog</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>
+        <span>Inventory, Pricing & Offer Management</span>
+        <span style="font-size:12px; font-weight:500; color:var(--muted);">Set Stock = 0 to mark Out of Stock</span>
+      </h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Packshot</th>
+              <th>Product & Category</th>
+              <th>Base MRP (₹)</th>
+              <th>Offer (%)</th>
+              <th>Member Price</th>
+              <th>Stock Qty</th>
+              <th>Replace Image</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="owner-inventory-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFIED SINGLE-BOX LOGIN & REGISTRATION MODAL -->
+  <div class="backdrop" id="auth-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:18px; color:var(--navy);" id="auth-modal-title">Sign In to PureGold Oils</h3>
+        <button onclick="closeAuthModal()" style="border:none; background:#f1f5f9; width:28px; height:28px; border-radius:50%; cursor:pointer; font-weight:700;">✕</button>
+      </div>
+
+      <!-- Top Role Switcher (Hidden when opened from Customer-Only Offer/Cart triggers) -->
+      <div class="seg-tabs" id="role-switcher">
+        <button id="role-btn-customer" class="active" onclick="selectAuthRole('customer')">Customer Login</button>
+        <button id="role-btn-owner" onclick="selectAuthRole('owner')">Owner Login</button>
+      </div>
+
+      <!-- Customer Sub-Tabs: Sign In vs Create Account -->
+      <div class="sub-tabs" id="customer-subtabs">
+        <button id="sub-btn-login" class="active" onclick="selectCustomerMode('login')">Sign In</button>
+        <button id="sub-btn-register" onclick="selectCustomerMode('register')">Create Customer Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <label>Email Address</label>
+        <input type="email" id="login-email" required />
+        <label style="margin-top:8px;">Password</label>
+        <input type="password" id="login-password" required />
+        <button type="submit" class="btn btn-dark" style="width:100%; margin-top:14px; padding:10px;" id="login-submit-btn">Sign In</button>
+        <p style="font-size:11px; color:var(--muted); margin-top:10px; background:#f8fafc; padding:8px; border-radius:6px;" id="auth-demo-hint"></p>
+      </form>
+
+      <!-- Registration Form (Customer Only) -->
+      <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="e.g. Reno C R" required />
+        <label style="margin-top:8px;">Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com" required />
+        <label style="margin-top:8px;">Create Password</label>
+        <input type="password" id="reg-password" placeholder="Min 6 characters" minlength="4" required />
+        <button type="submit" class="btn btn-blue" style="width:100%; margin-top:14px; padding:10px;">Create Account & Unlock Offers</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 style="font-size:16px;">Shopping Cart</h3>
+        <button onclick="toggleCart(false)" style="background:transparent; border:1px solid rgba(255,255,255,0.3); color:#fff; padding:4px 10px; border-radius:6px; cursor:pointer;">Close ✕</button>
+      </div>
+      <div class="drawer-body" id="cart-items-container"></div>
+      <div class="drawer-foot" id="cart-footer"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let token = localStorage.getItem('pg_token') || '';
+    let currentUser = JSON.parse(localStorage.getItem('pg_user') || 'null');
+    let products = [];
+    let storeOffer = null;
+    let cart = JSON.parse(localStorage.getItem('pg_cart') || '[]');
+    let selectedCategory = 'All';
+    let authRole = 'customer';
+    let customerMode = 'login';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    function authHeaders(isJson = true) {
+      const h = {};
+      if (isJson) h['Content-Type'] = 'application/json';
+      if (token) h['Authorization'] = `Bearer ${token}`;
+      return h;
+    }
+
+    /* Crisp Studio SVG Packshot Fallback Generator matching the 10 Catalog Oils */
+    function getStudioPackshotSVG(name) {
+      const n = (name || '').toLowerCase();
+      if (n.includes('fortune')) {
+        return `<svg viewBox="0 0 120 180"><rect x="44" y="8" width="32" height="12" rx="3" fill="#eab308"/><path d="M40 20 L80 20 L88 45 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 45 Z" fill="#fef08a" stroke="#eab308" stroke-width="2"/><rect x="34" y="68" width="52" height="68" rx="4" fill="#fff"/><rect x="34" y="68" width="52" height="16" fill="#dc2626"/><text x="60" y="80" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">FORTUNE</text><text x="60" y="102" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">Sunlite</text><text x="60" y="116" font-size="7" fill="#475569" text-anchor="middle">Refined Sunflower</text></svg>`;
+      }
+      if (n.includes('saffola')) {
+        return `<svg viewBox="0 0 140 180"><rect x="42" y="10" width="34" height="12" rx="3" fill="#b45309"/><path d="M32 24 L92 24 Q112 24 112 46 L112 156 Q112 170 96 170 L36 170 Q22 170 22 156 L22 46 Q22 24 32 24 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><rect x="86" y="45" width="14" height="44" rx="7" fill="#ffffff"/><path d="M34 62 Q62 48 84 62 L84 134 Q62 148 34 134 Z" fill="#dc2626" stroke="#fef08a" stroke-width="2"/><text x="59" y="88" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">Saffola</text><text x="59" y="105" font-size="10" font-weight="800" fill="#fde047" text-anchor="middle">GOLD</text><text x="59" y="120" font-size="6.5" fill="#fff" text-anchor="middle">Multisource Oil</text></svg>`;
+      }
+      if (n.includes('dhara')) {
+        return `<svg viewBox="0 0 120 180"><rect x="45" y="8" width="30" height="12" rx="3" fill="#15803d"/><path d="M38 20 L82 20 L88 48 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 48 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><rect x="34" y="66" width="52" height="72" rx="4" fill="#166534"/><text x="60" y="90" font-size="12" font-weight="800" fill="#fde047" text-anchor="middle">Dhara</text><text x="60" y="107" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Kachi Ghani</text><text x="60" y="120" font-size="7" fill="#dcfce7" text-anchor="middle">Mustard Oil</text></svg>`;
+      }
+      if (n.includes('figaro')) {
+        return `<svg viewBox="0 0 120 180"><rect x="48" y="12" width="24" height="10" rx="2" fill="#eab308"/><rect x="30" y="22" width="60" height="148" rx="6" fill="#14532d" stroke="#052e16" stroke-width="2"/><rect x="34" y="54" width="52" height="84" rx="4" fill="#fef9c3"/><text x="60" y="82" font-size="11" font-weight="900" fill="#14532d" text-anchor="middle">FIGARO</text><text x="60" y="100" font-size="7.5" font-weight="700" fill="#15803d" text-anchor="middle">Extra Virgin</text><text x="60" y="114" font-size="7.5" font-weight="700" fill="#15803d" text-anchor="middle">Olive Oil</text></svg>`;
+      }
+      if (n.includes('freedom')) {
+        return `<svg viewBox="0 0 120 180"><rect x="44" y="8" width="32" height="12" rx="3" fill="#ea580c"/><path d="M38 20 L82 20 L88 46 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 46 Z" fill="#fde047" stroke="#eab308" stroke-width="2"/><rect x="34" y="66" width="52" height="68" rx="4" fill="#fff"/><text x="60" y="90" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="middle">Freedom</text><text x="60" y="108" font-size="7.5" font-weight="700" fill="#334155" text-anchor="middle">Refined</text><text x="60" y="120" font-size="7.5" fill="#475569" text-anchor="middle">Sunflower Oil</text></svg>`;
+      }
+      if (n.includes('gold winner')) {
+        return `<svg viewBox="0 0 120 180"><rect x="44" y="8" width="32" height="12" rx="3" fill="#dc2626"/><path d="M38 20 L82 20 L88 46 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 46 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/><rect x="34" y="66" width="52" height="68" rx="4" fill="#b91c1c"/><text x="60" y="88" font-size="9.5" font-weight="800" fill="#fde047" text-anchor="middle">GOLD</text><text x="60" y="102" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">WINNER</text><text x="60" y="118" font-size="7" fill="#fecaca" text-anchor="middle">Sunflower Oil</text></svg>`;
+      }
+      if (n.includes('idhayam')) {
+        return `<svg viewBox="0 0 120 180"><rect x="44" y="8" width="32" height="12" rx="3" fill="#991b1b"/><path d="M38 20 L82 20 L88 46 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 46 Z" fill="#d97706" stroke="#92400e" stroke-width="2"/><rect x="34" y="66" width="52" height="70" rx="4" fill="#fffbeb"/><text x="60" y="90" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="middle">IDHAYAM</text><text x="60" y="107" font-size="8" font-weight="700" fill="#78350f" text-anchor="middle">Gingelly</text><text x="60" y="120" font-size="7" fill="#92400e" text-anchor="middle">Sesame Oil</text></svg>`;
+      }
+      if (n.includes('parachute')) {
+        return `<svg viewBox="0 0 120 180"><rect x="44" y="8" width="32" height="12" rx="3" fill="#1d4ed8"/><path d="M38 20 L82 20 L88 46 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 46 Z" fill="#2563eb" stroke="#1e40af" stroke-width="2"/><rect x="34" y="64" width="52" height="72" rx="4" fill="#eff6ff"/><text x="60" y="88" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Parachute</text><text x="60" y="105" font-size="7.5" font-weight="700" fill="#15803d" text-anchor="middle">100% Pure</text><text x="60" y="118" font-size="7" fill="#1e40af" text-anchor="middle">Coconut Oil</text></svg>`;
+      }
+      if (n.includes('borges')) {
+        return `<svg viewBox="0 0 120 180"><rect x="46" y="8" width="28" height="14" rx="2" fill="#365314"/><path d="M40 22 L80 22 L84 52 L84 164 Q84 172 76 172 L44 172 Q36 172 36 164 L36 52 Z" fill="#4d7c0f" stroke="#365314" stroke-width="2"/><rect x="38" y="66" width="44" height="72" rx="3" fill="#fefce8"/><text x="60" y="90" font-size="10" font-weight="800" fill="#365314" text-anchor="middle">BORGES</text><text x="60" y="107" font-size="7.5" font-weight="700" fill="#4d7c0f" text-anchor="middle">Extra Light</text><text x="60" y="120" font-size="7" fill="#3f6212" text-anchor="middle">Olive Oil</text></svg>`;
+      }
+      if (n.includes('mr. gold') || n.includes('groundnut')) {
+        return `<svg viewBox="0 0 120 180"><rect x="44" y="8" width="32" height="12" rx="3" fill="#b45309"/><path d="M38 20 L82 20 L88 46 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 46 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/><rect x="34" y="66" width="52" height="70" rx="4" fill="#fff"/><text x="60" y="90" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">Mr. GOLD</text><text x="60" y="107" font-size="7.5" font-weight="700" fill="#b45309" text-anchor="middle">Refined</text><text x="60" y="120" font-size="7" fill="#78350f" text-anchor="middle">Groundnut Oil</text></svg>`;
+      }
+      return `<svg viewBox="0 0 120 180"><rect x="44" y="8" width="32" height="12" rx="3" fill="#d97706"/><path d="M38 20 L82 20 L88 46 L88 162 Q88 172 78 172 L42 172 Q32 172 32 162 L32 46 Z" fill="#fde68a" stroke="#d97706" stroke-width="2"/><rect x="34" y="68" width="52" height="64" rx="4" fill="#fff"/><text x="60" y="96" font-size="9" font-weight="800" fill="#92400e" text-anchor="middle">PUREGOLD</text><text x="60" y="112" font-size="7.5" fill="#475569" text-anchor="middle">Edible Oil</text></svg>`;
+    }
+
+    function renderPackshotHTML(product) {
+      if (product.image_url) {
+        return `<img src="${product.image_url}" alt="${product.name}" />`;
+      }
+      return getStudioPackshotSVG(product.name);
+    }
+
+    async function loadApp() {
+      try {
+        const res = await fetch('/api/products', { headers: authHeaders(false) });
+        products = await res.json();
+
+        if (currentUser) {
+          const offRes = await fetch('/api/offers', { headers: authHeaders(false) });
+          if (offRes.ok) storeOffer = await offRes.json();
+        } else {
+          storeOffer = null;
+        }
+
+        renderNav();
+        renderBanner();
+        renderCategoryFilters();
+
+        if (currentUser && currentUser.role === 'owner') {
+          switchView('owner');
+        } else {
+          switchView('store');
+        }
+      } catch (err) {
+        showToast('Unable to connect to PostgreSQL backend API.');
+      }
+    }
+
+    function switchView(view) {
+      document.getElementById('store-view').style.display = view === 'store' ? 'block' : 'none';
+      document.getElementById('orders-view').style.display = view === 'orders' ? 'block' : 'none';
+      document.getElementById('owner-view').style.display = view === 'owner' ? 'block' : 'none';
+      document.getElementById('cat-strip').style.display = view === 'store' ? 'block' : 'none';
+      document.getElementById('search-container').style.display = view === 'owner' ? 'none' : 'flex';
+
+      if (view === 'store') renderStorefront();
+      if (view === 'orders') loadMyOrders();
+      if (view === 'owner') renderOwnerDashboard();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('nav-actions');
+      const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      if (!currentUser) {
+        nav.innerHTML = `
+          <button class="nav-btn" onclick="openAuthModal('customer', false)">Sign In / Owner Portal</button>
+          <button class="nav-btn primary" onclick="toggleCart(true)">Cart <span class="cart-pill">${totalCartCount}</span></button>
+        `;
+      } else if (currentUser.role === 'customer') {
+        nav.innerHTML = `
+          <span style="font-size:12px; color:#cbd5e1;">Hello, <strong style="color:#fff;">${currentUser.name}</strong></span>
+          <button class="nav-btn" onclick="switchView('orders')">My Orders</button>
+          <button class="nav-btn primary" onclick="toggleCart(true)">Cart <span class="cart-pill">${totalCartCount}</span></button>
+          <button class="nav-btn" onclick="logout()">Sign Out</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <span style="font-size:12px; color:var(--gold); font-weight:700;">Seller Central (${currentUser.name})</span>
+          <button class="nav-btn" onclick="logout()">Sign Out</button>
+        `;
+      }
+    }
+
+    function renderBanner() {
+      const banner = document.getElementById('offer-banner');
+      if (!currentUser) {
+        banner.innerHTML = `
+          <span><strong>Members-Only Offers Locked:</strong> Sign in as a Customer to unlock item-level discounts and store-wide threshold savings.</span>
+          <button class="nav-btn primary" style="padding:4px 12px;" onclick="openAuthModal('customer', true)">Sign In to Unlock Offers</button>
+        `;
+      } else if (storeOffer && storeOffer.is_active) {
+        banner.innerHTML = `
+          <span><strong>Member Deal Active:</strong> Flat <strong>₹${storeOffer.flat_discount} OFF</strong> automatically applied on orders above <strong>₹${storeOffer.min_order_amount}</strong>!</span>
+          <span style="font-size:11px; color:#cbd5e1;">Role: ${currentUser.role.toUpperCase()}</span>
+        `;
+      } else {
+        banner.innerHTML = `<span>Welcome to PureGold Oils — Direct Mill-to-Kitchen Edible Oils</span>`;
+      }
+    }
+
+    function renderCategoryFilters() {
+      const categories = ['All', ...new Set(products.map(p => p.category))];
+      const select = document.getElementById('search-cat-select');
+      select.innerHTML = categories.map(c => `<option value="${c}" ${c === selectedCategory ? 'selected' : ''}>${c}</option>`).join('');
+
+      const chips = document.getElementById('cat-chips');
+      chips.innerHTML = categories.map(c => `
+        <button class="cat-chip ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\'")}')">${c}</button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryFilters();
+      renderStorefront();
+    }
+
+    function renderStorefront() {
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('sort-select').value;
+
+      let list = products.filter(p => {
+        const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (sortBy === 'price-asc') {
+        list.sort((a, b) => (currentUser ? a.member_price : a.mrp) - (currentUser ? b.member_price : b.mrp));
+      } else if (sortBy === 'price-desc') {
+        list.sort((a, b) => (currentUser ? b.member_price : b.mrp) - (currentUser ? a.member_price : a.mrp));
+      }
+
+      document.getElementById('catalog-heading').textContent = selectedCategory === 'All' ? 'All Edible Oils' : selectedCategory;
+      document.getElementById('catalog-sub').textContent = `Showing ${list.length} product(s) from PostgreSQL catalog`;
+
+      const grid = document.getElementById('product-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:32px; text-align:center; border-radius:8px; color:var(--muted);">No edible oils matched your search filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const oos = !p.in_stock;
+        const badgeHTML = oos
+          ? `<span class="top-badge badge-oos">OUT OF STOCK</span>`
+          : currentUser
+            ? `<span class="top-badge badge-discount">${p.discount_pct}% OFF</span>`
+            : `<span class="top-badge badge-guest">Member Offer Locked</span>`;
+
+        const priceHTML = currentUser
+          ? `<div>
+               <span class="price-main">₹${p.member_price}</span>
+               <span class="price-mrp">₹${p.mrp}</span>
+               <span class="price-save">You save ₹${(p.mrp - p.member_price).toFixed(2)} (${p.discount_pct}%)</span>
+             </div>`
+          : `<div>
+               <span class="price-main">₹${p.mrp}</span>
+               <span style="font-size:12px; color:var(--muted);">Base MRP</span>
+               <div class="guest-lock-note" onclick="openAuthModal('customer', true)">🔒 Sign in to view member discount</div>
+             </div>`;
+
+        return `
+          <div class="card">
+            <div>
+              <div class="packshot-stage">
+                ${badgeHTML}
+                ${renderPackshotHTML(p)}
+              </div>
+              <div class="prod-cat">${p.category} • ${p.volume}</div>
+              <div class="prod-title">${p.name}</div>
+              <div class="rating-row">
+                <span class="rating-pill">4.${(p.id % 4) + 5} ★</span>
+                <span style="color:var(--muted);">(${110 + p.id * 19} ratings)</span>
+              </div>
+            </div>
+            <div>
+              <div class="price-block">${priceHTML}</div>
+              <div class="stock-line ${oos ? 'out-stock' : 'in-stock'}">
+                ${oos ? 'Out of stock' : `In stock (${p.stock} units available)`}
+              </div>
+              <button class="btn-cart" ${oos ? 'disabled' : ''} onclick="addToCart(${p.id})">
+                ${oos ? 'Out of Stock' : 'Add to Cart'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Cart Management (Guests can add & see Base MRP Subtotal; Login required to place order) */
+    function addToCart(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p || !p.in_stock) return;
+      const existing = cart.find(c => c.product_id === productId);
+      if (existing) {
+        if (existing.quantity >= p.stock) {
+          showToast(`Only ${p.stock} unit(s) available in stock.`);
+          return;
+        }
+        existing.quantity += 1;
+      } else {
+        cart.push({ product_id: productId, quantity: 1 });
+      }
+      localStorage.setItem('pg_cart', JSON.stringify(cart));
+      renderNav();
+      showToast(`Added "${p.name}" to cart`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(c => c.product_id === productId);
+      if (idx === -1) return;
+      const p = products.find(x => x.id === productId);
+      const nextQty = cart[idx].quantity + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (p && nextQty <= p.stock) {
+        cart[idx].quantity = nextQty;
+      } else {
+        showToast('Reached maximum available stock.');
+        return;
+      }
+      localStorage.setItem('pg_cart', JSON.stringify(cart));
+      renderNav();
+      renderCartDrawer();
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('open', open);
+      if (open) renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-items-container');
+      const foot = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        body.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:40px;">Your PureGold shopping cart is empty.</p>`;
+        foot.innerHTML = '';
+        return;
+      }
+
+      let subtotal = 0;
+      body.innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.product_id);
+        if (!p) return '';
+        const unitPrice = currentUser ? p.member_price : p.mrp;
+        const lineTotal = unitPrice * item.quantity;
+        subtotal += lineTotal;
+
+        return `
+          <div style="display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid #f1f5f9;">
+            <div style="width:52px; height:64px; border:1px solid #eee; border-radius:6px; display:flex; align-items:center; justify-content:center; padding:4px; background:#fff;">
+              ${renderPackshotHTML(p)}
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700;">${p.name}</div>
+              <div style="font-size:12px; color:var(--muted);">₹${unitPrice} × ${item.quantity} = <strong>₹${lineTotal.toFixed(2)}</strong></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button onclick="updateCartQty(${p.id}, -1)" style="width:26px; height:26px; border:1px solid #cbd5e1; background:#fff; border-radius:4px; cursor:pointer; font-weight:700;">-</button>
+              <span style="font-size:13px; font-weight:700; min-width:16px; text-align:center;">${item.quantity}</span>
+              <button onclick="updateCartQty(${p.id}, 1)" style="width:26px; height:26px; border:1px solid #cbd5e1; background:#fff; border-radius:4px; cursor:pointer; font-weight:700;">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (!currentUser) {
+        foot.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-bottom:8px;">
+            <span>Base MRP Subtotal</span>
+            <span>₹${subtotal.toFixed(2)}</span>
+          </div>
+          <p style="font-size:12px; color:var(--flipkart-blue); margin-bottom:12px;">
+            Sign in as a Customer to apply member discounts, check threshold offers, and place your order.
+          </p>
+          <button class="btn btn-blue" style="width:100%; padding:11px;" onclick="toggleCart(false); openAuthModal('customer', true);">
+            Login to Place Order
+          </button>
+        `;
+      } else {
+        const thresholdDisc = (storeOffer && storeOffer.is_active && subtotal >= Number(storeOffer.min_order_amount))
+          ? Number(storeOffer.flat_discount) : 0;
+        const finalPayable = Math.max(0, subtotal - thresholdDisc);
+
+        foot.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+            <span>Member Subtotal</span>
+            <strong>₹${subtotal.toFixed(2)}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--green); margin-bottom:8px;">
+            <span>Store-Wide Threshold Offer</span>
+            <strong>- ₹${thresholdDisc.toFixed(2)}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; border-top:1px solid #e2e8f0; padding-top:8px; margin-bottom:12px;">
+            <span>Total Payable</span>
+            <span>₹${finalPayable.toFixed(2)}</span>
+          </div>
+          <button class="btn btn-green" style="width:100%; padding:11px;" onclick="checkoutOrder()">
+            Place Order Securely
+          </button>
+        `;
+      }
+    }
+
+    async function checkoutOrder() {
+      const res = await fetch('/api/orders/checkout', {
+        method: 'POST',
+        headers: authHeaders(true),
+        body: JSON.stringify({ items: cart })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Checkout conflict occurred.');
+        await loadApp();
+        renderCartDrawer();
+        return;
+      }
+      cart = [];
+      localStorage.setItem('pg_cart', '[]');
+      toggleCart(false);
+      showToast(`Order #${data.order.id} confirmed! Total paid: ₹${data.order.final_total}`);
+      await loadApp();
+    }
+
+    async function loadMyOrders() {
+      const container = document.getElementById('my-orders-list');
+      container.innerHTML = `<p style="color:var(--muted);">Loading your receipts...</p>`;
+      const res = await fetch('/api/orders/my-orders', { headers: authHeaders(false) });
+      const orders = await res.json();
+      if (!orders.length) {
+        container.innerHTML = `<div class="panel">You have not placed any orders yet.</div>`;
+        return;
+      }
+      container.innerHTML = orders.map(o => `
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:8px; margin-bottom:10px;">
+            <strong>Order #PG-${o.id}</strong>
+            <span style="font-size:12px; color:var(--muted);">${new Date(o.created_at).toLocaleString()}</span>
+          </div>
+          ${(o.items || []).map(i => `
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+              <span>${i.name} × ${i.quantity}</span>
+              <span>₹${(Number(i.unit_price_paid) * i.quantity).toFixed(2)}</span>
+            </div>
+          `).join('')}
+          <div style="border-top:1px solid #eee; margin-top:8px; padding-top:8px; text-align:right; font-size:14px;">
+            <span style="color:var(--green); margin-right:14px;">Offer Saved: ₹${o.threshold_discount}</span>
+            <strong>Paid: ₹${o.final_total}</strong>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* Unified Single-Box Login & Registration Modal */
+    function openAuthModal(defaultRole = 'customer', customerOnly = false) {
+      document.getElementById('role-switcher').style.display = customerOnly ? 'none' : 'flex';
+      document.getElementById('auth-modal-title').textContent = customerOnly
+        ? 'Customer Sign In & Registration'
+        : 'Sign In to PureGold Oils';
+      selectAuthRole(defaultRole);
+      document.getElementById('auth-modal').classList.add('open');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.remove('open');
+    }
+
+    function selectAuthRole(role) {
+      authRole = role;
+      document.getElementById('role-btn-customer').classList.toggle('active', role === 'customer');
+      document.getElementById('role-btn-owner').classList.toggle('active', role === 'owner');
+      document.getElementById('customer-subtabs').style.display = role === 'customer' ? 'flex' : 'none';
+      selectCustomerMode('login');
+
+      if (role === 'owner') {
+        document.getElementById('login-email').value = 'admin@puregold.in';
+        document.getElementById('login-password').value = 'admin123';
+        document.getElementById('login-submit-btn').textContent = 'Sign In to Owner Seller Central';
+        document.getElementById('auth-demo-hint').textContent = 'Owner Credentials: admin@puregold.in / admin123';
+      } else {
+        document.getElementById('login-email').value = 'reno@example.com';
+        document.getElementById('login-password').value = 'customer123';
+        document.getElementById('login-submit-btn').textContent = 'Sign In as Customer';
+        document.getElementById('auth-demo-hint').textContent = 'Customer Credentials: reno@example.com / customer123';
+      }
+    }
+
+    function selectCustomerMode(mode) {
+      customerMode = mode;
+      document.getElementById('sub-btn-login').classList.toggle('active', mode === 'login');
+      document.getElementById('sub-btn-register').classList.toggle('active', mode === 'register');
+      document.getElementById('login-form').style.display = mode === 'login' ? 'block' : 'none';
+      document.getElementById('register-form').style.display = mode === 'register' ? 'block' : 'none';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, expectedRole: authRole })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Authentication failed.');
+        return;
+      }
+
+      token = data.token;
+      currentUser = data.user;
+      localStorage.setItem('pg_token', token);
+      localStorage.setItem('pg_user', JSON.stringify(currentUser));
+      closeAuthModal();
+      showToast(`Signed in as ${currentUser.name}`);
+      await loadApp();
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Registration failed.');
+        return;
+      }
+
+      token = data.token;
+      currentUser = data.user;
+      localStorage.setItem('pg_token', token);
+      localStorage.setItem('pg_user', JSON.stringify(currentUser));
+      closeAuthModal();
+      showToast(`Account created! Welcome, ${currentUser.name}`);
+      await loadApp();
+    }
+
+    function logout() {
+      token = '';
+      currentUser = null;
+      localStorage.removeItem('pg_token');
+      localStorage.removeItem('pg_user');
+      showToast('Signed out to Guest Storefront');
+      loadApp();
+    }
+
+    /* Owner Seller Central Functions */
+    async function renderOwnerDashboard() {
+      const outOfStockCount = products.filter(p => p.stock === 0).length;
+      let totalOrders = 0;
+      let totalRevenue = 0;
+
+      try {
+        const ordRes = await fetch('/api/orders/all', { headers: authHeaders(false) });
+        if (ordRes.ok) {
+          const allOrders = await ordRes.json();
+          totalOrders = allOrders.length;
+          totalRevenue = allOrders.reduce((sum, o) => sum + Number(o.final_total), 0);
+        }
+      } catch (_) {}
+
+      document.getElementById('owner-kpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total Catalog SKUs</div><div class="kpi-val">${products.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Out of Stock Alerts</div><div class="kpi-val" style="color:var(--red);">${outOfStockCount}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Completed Customer Orders</div><div class="kpi-val">${totalOrders}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Gross Store Revenue</div><div class="kpi-val" style="color:var(--green);">₹${totalRevenue.toFixed(2)}</div></div>
+      `;
+
+      if (storeOffer) {
+        document.getElementById('offer-min').value = storeOffer.min_order_amount;
+        document.getElementById('offer-flat').value = storeOffer.flat_discount;
+        document.getElementById('offer-active').value = String(storeOffer.is_active);
+      }
+
+      const tbody = document.getElementById('owner-inventory-body');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td style="width:64px;">
+            <div style="width:48px; height:58px; border:1px solid #e2e8f0; border-radius:6px; display:flex; align-items:center; justify-content:center; padding:3px; background:#fff;">
+              ${renderPackshotHTML(p)}
+            </div>
+          </td>
+          <td>
+            <strong>${p.name}</strong>
+            <div style="font-size:11px; color:var(--muted);">${p.category} • ${p.volume}</div>
+          </td>
+          <td><input type="number" id="edit-mrp-${p.id}" value="${p.mrp}" step="0.01" style="width:90px;" /></td>
+          <td><input type="number" id="edit-disc-${p.id}" value="${p.discount_pct}" min="0" max="90" style="width:70px;" /></td>
+          <td style="font-weight:700; color:var(--green);">₹${p.member_price}</td>
+          <td><input type="number" id="edit-stock-${p.id}" value="${p.stock}" min="0" style="width:75px;" /></td>
+          <td><input type="file" id="edit-img-${p.id}" accept="image/*" style="width:170px; font-size:11px;" /></td>
+          <td>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-blue" onclick="saveProductRow(${p.id})">Save</button>
+              <button class="btn btn-red" onclick="deleteProductRow(${p.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function saveStoreOffer() {
+      const min_order_amount = document.getElementById('offer-min').value;
+      const flat_discount = document.getElementById('offer-flat').value;
+      const is_active = document.getElementById('offer-active').value === 'true';
+
+      const res = await fetch('/api/offers', {
+        method: 'PUT',
+        headers: authHeaders(true),
+        body: JSON.stringify({ min_order_amount, flat_discount, is_active })
+      });
+      if (res.ok) {
+        showToast('Store-wide threshold offer updated in PostgreSQL!');
+        await loadApp();
+      }
+    }
+
+    async function createProduct(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const res = await fetch('/api/products', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` },
+        body: formData
+      });
+      if (res.ok) {
+        e.target.reset();
+        showToast('New edible oil added to PostgreSQL database!');
+        await loadApp();
+      } else {
+        const d = await res.json();
+        showToast(d.error || 'Failed to add product.');
+      }
+    }
+
+    async function saveProductRow(id) {
+      const formData = new FormData();
+      formData.append('mrp', document.getElementById(`edit-mrp-${id}`).value);
+      formData.append('discount_pct', document.getElementById(`edit-disc-${id}`).value);
+      formData.append('stock', document.getElementById(`edit-stock-${id}`).value);
+
+      const fileInput = document.getElementById(`edit-img-${id}`);
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        formData.append('image', fileInput.files[0]);
+      }
+
+      const res = await fetch(`/api/products/${id}`, {
+        method: 'PUT',
+        headers: { 'Authorization': `Bearer ${token}` },
+        body: formData
+      });
+      if (res.ok) {
+        showToast('Product updated in PostgreSQL!');
+        await loadApp();
+      } else {
+        const d = await res.json();
+        showToast(d.error || 'Failed to update product.');
+      }
+    }
+
+    async function deleteProductRow(id) {
+      const res = await fetch(`/api/products/${id}`, {
+        method: 'DELETE',
+        headers: authHeaders(false)
+      });
+      if (res.ok) {
+        showToast('Product deleted from catalog.');
+        await loadApp();
+      } else {
+        const d = await res.json();
+        showToast(d.error || 'Could not delete product.');
+      }
+    }
+
+    loadApp();
+  </script>
+</body>
+</html>
